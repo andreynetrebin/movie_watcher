@@ -1862,3 +1862,179 @@ tr:hover td { background:rgba(255,255,255,.025); }
   .cinema-premiere-detail__card { grid-template-columns:minmax(0,1fr); }
   .cinema-premiere-detail__poster img { max-width:190px; max-height:285px; }
 }
+
+
+/* =========================================================
+   Version changelog — Modern Dark Cinema
+   ========================================================= */
+.changelog-container {
+    width: min(100% - 2rem, 920px);
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    color: var(--text-primary, #e8edf5);
+    background: linear-gradient(145deg, #141c25 0%, #10161e 100%);
+    border: 1px solid #263442;
+    border-radius: 18px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .22);
+}
+
+.changelog-container > h1 {
+    margin: 0 0 1.5rem;
+    padding: 0 0 1rem;
+    color: #f3f6fb;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 800;
+    border-bottom: 1px solid #2b3948;
+}
+
+.changelog-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.changelog-item {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    background: #18232e;
+    border: 1px solid #2a3948;
+    border-left: 3px solid #20c997;
+    border-radius: 12px;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.changelog-item:hover {
+    border-color: #3a5664;
+    border-left-color: #20c997;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+    transform: translateY(-1px);
+}
+
+.changelog-item .version-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-bottom: .85rem;
+}
+
+.changelog-item .version-number {
+    color: #f3f6fb;
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: .01em;
+}
+
+.changelog-item .release-date {
+    color: #9aabba;
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.changelog-item .changes {
+    max-width: 100%;
+    margin: 0;
+    padding: 1rem 1.1rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    color: #d3deea;
+    background: #101820;
+    border: 1px solid #263746;
+    border-radius: 8px;
+    font: inherit;
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+.changelog-item .changes:empty {
+    display: none;
+}
+
+.changelog-empty {
+    padding: 1.25rem;
+    color: #a9b8c8;
+    text-align: center;
+    background: #18232e;
+    border: 1px dashed #3a4b5c;
+    border-radius: 10px;
+}
+
+.changelog-container .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #2b3948;
+}
+
+.changelog-container .step-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.changelog-container .step-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: .5rem .85rem;
+    color: #dce7f2;
+    text-decoration: none;
+    background: #202d39;
+    border: 1px solid #344656;
+    border-radius: 8px;
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.changelog-container .step-links a:hover {
+    color: #071b16;
+    background: #20c997;
+    border-color: #20c997;
+}
+
+.changelog-container .step-links .current {
+    padding: .5rem .75rem;
+    color: #a9b8c8;
+    font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+    .changelog-container {
+        width: calc(100% - 1rem);
+        margin: 1rem auto;
+        padding: 1rem;
+        border-radius: 13px;
+    }
+
+    .changelog-item {
+        padding: .9rem;
+    }
+
+    .changelog-item .version-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    .changelog-item .changes {
+        padding: .8rem;
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+
+    .changelog-container .step-links {
+        gap: .4rem;
+    }
+
+    .changelog-container .step-links a,
+    .changelog-container .step-links .current {
+        padding: .45rem .6rem;
+        font-size: .85rem;
+    }
+}
