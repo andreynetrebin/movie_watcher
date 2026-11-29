@@ -1,31 +1,34 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="changelog-container">
+<main class="changelog-container">
     <h1>История изменений</h1>
+
     <ul class="changelog-list">
         {% for version in versions %}
         <li class="changelog-item">
             <div class="version-header">
                 <strong class="version-number">{{ version.version_number }}</strong>
-                <span class="release-date">({{ version.release_date }})</span>
+                <time class="release-date" datetime="{{ version.release_date|date:'Y-m-d' }}">
+                    {{ version.release_date }}
+                </time>
             </div>
             <pre class="changes">{{ version.changes }}</pre>
         </li>
         {% empty %}
-        <li>Нет изменений для отображения.</li>
+        <li class="changelog-empty">Нет изменений для отображения.</li>
         {% endfor %}
     </ul>
 
-    <!-- Пагинация -->
-    <div class="pagination">
+    {% if versions.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Навигация по истории изменений">
         <span class="step-links">
             {% if versions.has_previous %}
-                <a href="?page=1">&laquo; Первая</a>
+                <a href="?page=1" aria-label="Первая страница">&laquo; Первая</a>
                 <a href="?page={{ versions.previous_page_number }}">Предыдущая</a>
             {% endif %}
 
             <span class="current">
-                Страница {{ versions.number }} из {{ versions.paginator.num_pages }}.
+                Страница {{ versions.number }} из {{ versions.paginator.num_pages }}
             </span>
 
             {% if versions.has_next %}
@@ -33,6 +36,7 @@
                 <a href="?page={{ versions.paginator.num_pages }}">Последняя &raquo;</a>
             {% endif %}
         </span>
-    </div>
-</div>
+    </nav>
+    {% endif %}
+</main>
 {% endblock %}
