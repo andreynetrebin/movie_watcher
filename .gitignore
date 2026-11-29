@@ -189,3 +189,5 @@ fabric.properties
 *.crt
 *.key
 media
+# Django collected static files
+/staticfiles/
