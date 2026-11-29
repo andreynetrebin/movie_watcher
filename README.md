@@ -70,34 +70,34 @@ EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
 Собранная Django-командой `collectstatic` папка `staticfiles/` также исключена из Git.
 
 
-## VK Community Callback API
+## Интеграция с VK Messenger (Callback API)
 
-The VK integration receives community events through the Django endpoint:
+Входящие события сообщества VK принимаются Django endpoint:
 
 ```text
-https://<your-domain>/vk_bot/callback/
+https://<домен-сайта>/vk_bot/callback/
 ```
 
-Configure the following variables in the server `.env` (do not commit real values):
+Добавьте в серверный `.env` параметры (секреты не добавлять в Git):
 
 ```dotenv
 VK_ENABLED=True
 VK_GROUP_ID=243824332
-VK_ACCESS_TOKEN=your_community_access_token
-VK_CONFIRMATION_TOKEN=confirmation_string_from_VK
-VK_SECRET_KEY=your_callback_secret
+VK_ACCESS_TOKEN=токен_сообщества
+VK_CONFIRMATION_TOKEN=строка_подтверждения_сервера_VK
+VK_SECRET_KEY=секретный_ключ_Callback_API
 VK_API_VERSION=5.199
 ```
 
-In the VK community settings under **Работа с API → Callback API**:
+В настройках сообщества VK, раздел **Работа с API → Callback API**:
 
-1. Create a server and select API version `5.199`.
-2. Set its address to `https://<your-domain>/vk_bot/callback/`.
-3. Set the same secret key as `VK_SECRET_KEY`.
-4. Copy the server confirmation string into `VK_CONFIRMATION_TOKEN`.
-5. Enable at least the `message_new` event.
-6. Confirm the server. VK must receive the exact confirmation string as the HTTP response.
+1. Создайте сервер и выберите версию API `5.199`.
+2. Укажите адрес `https://<домен-сайта>/vk_bot/callback/`.
+3. Укажите секретный ключ, совпадающий с `VK_SECRET_KEY`.
+4. Скопируйте строку подтверждения сервера в `VK_CONFIRMATION_TOKEN`.
+5. Включите событие **Входящее сообщение сообщества (message_new)**.
+6. Подтвердите сервер. На событие `confirmation` endpoint возвращает строку подтверждения без JSON-обёртки.
 
-The endpoint validates the community ID and, when configured, the Callback API secret. It handles the `confirmation` and `message_new` event types and acknowledges other event types with `ok`. The initial `message_new` handler logs only peer, sender and message identifiers; it does not log message text or send replies yet. Account linking, commands, film import and notifications are intentionally left for subsequent implementation stages.
+Endpoint проверяет ID сообщества и, если задан, секретный ключ Callback API. События `confirmation` и `message_new` обрабатываются отдельно; остальные типы событий подтверждаются ответом `ok`. На первом этапе обработчик `message_new` записывает в журнал только peer ID, ID отправителя и ID сообщения — текст сообщений не логируется, ответы пользователю пока не отправляются.
 
-Keep `VK_ENABLED=False` until the environment variables and VK server settings are configured. No database migration is required for this Callback API receiver.
+Привязка аккаунта, команды, добавление фильмов и уведомления будут реализованы следующими этапами. До настройки сервера оставляйте `VK_ENABLED=False`. Миграции базы данных для этого этапа не требуются.
