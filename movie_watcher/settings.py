@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'actions.apps.ActionsConfig',
     'debug_toolbar',
     'telegram_bot',
+    'vk_bot.apps.VkBotConfig',
     'versioning',
     'lists',
     'moviepremieres',
@@ -157,6 +158,15 @@ LOGOUT_URL = 'logout'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'dashboard'
 
+
+
+# VK Community Callback API
+VK_ENABLED = config('VK_ENABLED', default=False, cast=bool)
+VK_GROUP_ID = config('VK_GROUP_ID', default=0, cast=int)
+VK_ACCESS_TOKEN = config('VK_ACCESS_TOKEN', default='')
+VK_CONFIRMATION_TOKEN = config('VK_CONFIRMATION_TOKEN', default='')
+VK_SECRET_KEY = config('VK_SECRET_KEY', default='')
+VK_API_VERSION = config('VK_API_VERSION', default='5.199')
 
 EMAIL_BACKEND = config(
     'EMAIL_BACKEND',
