@@ -68,3 +68,36 @@ EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
 
 Файл `.env.example` содержит список переменных и безопасные примеры значений.
 Собранная Django-командой `collectstatic` папка `staticfiles/` также исключена из Git.
+
+
+## VK Community Callback API
+
+The VK integration receives community events through the Django endpoint:
+
+```text
+https://<your-domain>/vk_bot/callback/
+```
+
+Configure the following variables in the server `.env` (do not commit real values):
+
+```dotenv
+VK_ENABLED=True
+VK_GROUP_ID=243824332
+VK_ACCESS_TOKEN=your_community_access_token
+VK_CONFIRMATION_TOKEN=confirmation_string_from_VK
+VK_SECRET_KEY=your_callback_secret
+VK_API_VERSION=5.199
+```
+
+In the VK community settings under **Работа с API → Callback API**:
+
+1. Create a server and select API version `5.199`.
+2. Set its address to `https://<your-domain>/vk_bot/callback/`.
+3. Set the same secret key as `VK_SECRET_KEY`.
+4. Copy the server confirmation string into `VK_CONFIRMATION_TOKEN`.
+5. Enable at least the `message_new` event.
+6. Confirm the server. VK must receive the exact confirmation string as the HTTP response.
+
+The endpoint validates the community ID and, when configured, the Callback API secret. It handles the `confirmation` and `message_new` event types and acknowledges other event types with `ok`. The initial `message_new` handler logs only peer, sender and message identifiers; it does not log message text or send replies yet. Account linking, commands, film import and notifications are intentionally left for subsequent implementation stages.
+
+Keep `VK_ENABLED=False` until the environment variables and VK server settings are configured. No database migration is required for this Callback API receiver.
